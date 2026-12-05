@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!index.html
+!site.css
+!contact.js
+!favicon.ico
+!scripts/
+!scripts/build.mjs
+!assets/
+!assets/**

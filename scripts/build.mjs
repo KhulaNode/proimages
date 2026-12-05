@@ -8,7 +8,7 @@ const html = await readFile(resolve(root, 'index.html'), 'utf8');
 const images = Array.from(html.matchAll(/<img\b[^>]*\bsrc="(assets\/[^"]+)"/g), ([, path]) => path);
 
 await rm(output, { recursive: true, force: true });
-for (const path of ['index.html', 'site.css', 'contact.js', ...new Set(images)]) {
+for (const path of ['index.html', 'site.css', 'contact.js', 'favicon.ico', ...new Set(images)]) {
   const target = resolve(output, path);
   await mkdir(dirname(target), { recursive: true });
   await copyFile(resolve(root, path), target);
