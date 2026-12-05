@@ -7,15 +7,22 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Pro Images Creative House</title>
 <link rel="stylesheet" href="site.css">
+<script src="contact.js" defer></script>
 </head>
 <body>
 
 <header class="site-header"><a class="brand" href="#home"><b><em>PRO</em>IMAGES</b><small>CREATIVE HOUSE</small></a>
-<nav aria-label="Main navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#contact">Contact</a></nav>
+<nav aria-label="Main navigation">
+  <a href="#work">Work</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+  <a class="nav-book" href="#book">Book us</a>
+</nav>
 <label class="theme-switch">
   <input type="checkbox" role="switch" aria-label="Dark mode">
   <span class="theme-options" aria-hidden="true"><span>Light</span><span>Dark</span></span>
-</label><a class="button top-quote" href="https://wa.me/27647869113?text=Hi%20Pro%20Images%2C%20I%27d%20like%20a%20quote.">WhatsApp</a></header>
+</label>
+</header>
 
 <main id="home">
 
@@ -28,10 +35,10 @@
 <section id="work" class="section"><h2>Work &amp; studio</h2><div class="gallery">
 <figure class="featured-work"><img loading=lazy src="assets/branding/website-highlights/proimages-professional-portrait-session.jpg" alt="Photographer taking a studio portrait"><figcaption>Professional portraits</figcaption></figure>
 
-<figure><img loading=lazy src="assets/branding/website-highlights/proimages-branding-and-printing-services.jpg" alt="Branded printed materials and swatches"><figcaption>Branding &amp; print</figcaption></figure>
+<figure class="paired-work"><img loading=lazy src="assets/branding/website-highlights/proimages-branding-and-printing-services.jpg" alt="Branded printed materials and swatches"><figcaption>Branding &amp; print</figcaption></figure>
 
 
-<figure><img loading="lazy" src="assets/portfolio/photography-postproduction-workstation.jpg" alt="Computer and camera at the studio’s photo editing workstation"><figcaption>Editing &amp; retouching</figcaption></figure>
+<figure class="paired-work editing-work"><img loading="lazy" src="assets/portfolio/photography-postproduction-workstation.jpg" alt="Computer and camera at the studio’s photo editing workstation"><figcaption>Editing &amp; retouching</figcaption></figure>
 
 <figure><img loading=lazy src="assets/branding/website-highlights/proimages-product-photography-studio.jpg" alt="Product on an orange plinth in a studio"><figcaption>Product photography</figcaption></figure>
 
@@ -50,11 +57,48 @@
 <article><h3>Banners &amp; canvas</h3><p>Banners, canvas prints and branded materials for events and businesses.</p><a href="https://wa.me/27647869113?text=Hi%20Pro%20Images%2C%20I%27d%20like%20to%20get%20a%20print%20quote.">Ask on WhatsApp</a></article>
 </div></section>
 
+<section class="section inquiry" id="book" aria-labelledby="booking-heading">
+  <div>
+    <h2 id="booking-heading">Book us</h2>
+    <p>Tell us what you have in mind. We’ll confirm availability and pricing on WhatsApp.</p>
+  </div>
+  <form class="inquiry-form" data-whatsapp="booking" aria-describedby="booking-note">
+    <div class="form-row">
+      <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+      <label>Service
+        <select name="service" required>
+          <option value="">Choose a service</option>
+          <option>Portrait photography</option>
+          <option>Event or graduation photography</option>
+          <option>Product photography</option>
+          <option>Editing and retouching</option>
+          <option>Design and vehicle branding</option>
+          <option>Banners, canvas and print</option>
+          <option>Other</option>
+        </select>
+      </label>
+    </div>
+    <label>Preferred date (optional) <input name="date" type="date"></label>
+    <label>Project details (optional) <textarea name="details" rows="3" maxlength="800"></textarea></label>
+    <p id="booking-note">Review your request in WhatsApp, then tap Send.</p>
+    <button class="button" type="submit" disabled>Continue to WhatsApp</button>
+    <noscript><a href="https://wa.me/27647869113">Open WhatsApp to book</a></noscript>
+  </form>
+</section>
+<section class="section inquiry" id="contact" aria-labelledby="contact-heading">
+  <div>
+    <h2 id="contact-heading">Contact</h2>
+    <address><strong>Pro Images Creative House</strong><br>67 Market Street, Polokwane, 0742<br><a href="mailto:luckyproimages@gmail.com">luckyproimages@gmail.com</a></address>
+  </div>
+  <form class="inquiry-form" data-whatsapp="contact" aria-describedby="contact-note">
+    <label>Your name <input name="name" autocomplete="name" required maxlength="100"></label>
+    <label>Your message <textarea name="message" rows="4" required maxlength="800"></textarea></label>
+    <p id="contact-note">Review your message in WhatsApp, then tap Send.</p>
+    <button class="button" type="submit" disabled>Continue to WhatsApp</button>
+    <noscript><a href="https://wa.me/27647869113">Open WhatsApp to contact us</a></noscript>
+  </form>
+</section>
 </main>
-
-<footer class="section contact" id="contact"><div><h2>Tell us about your project.</h2><a class="button" href="https://wa.me/27647869113?text=Hi%20Pro%20Images%2C%20I%27d%20like%20a%20quote.">Chat on WhatsApp</a></div>
-<address><strong>Pro Images Creative House</strong><br>67 Market Street, Polokwane, 0742<br><a href="mailto:luckyproimages@gmail.com">luckyproimages@gmail.com</a></address>
-</footer>
 
 </body>
 </html>
