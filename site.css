@@ -261,7 +261,12 @@ address { font-style: normal; }
 .gallery-filters button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .promotion { padding: 0; border: 0; background: transparent; }
 .promotion-copy { padding-block: 1rem; }
-.promotion-copy h3 { font-size: 1.25rem; }
+.promotion-copy h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); margin-bottom: 1rem; }
+.promotion img { width: 100%; height: auto; }
+.christmas { grid-column: 1 / -1; }
+@media (min-width: 56rem) {
+  .christmas { display: grid; grid-template-columns: 3fr 2fr; gap: 3vw; align-items: center; }
+}
 .home-feature { max-width: 52rem; }
 .content-pending { margin-block: .75rem; color: var(--accent); font-size: .875rem; }
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1.3rem; padding-block: 2.2rem; border-top: 1px solid var(--line); }
