@@ -1,16 +1,23 @@
-import { copyFile, mkdir, readFile, rm } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, readdir, rm } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const output = resolve(root, 'dist');
-const html = await readFile(resolve(root, 'index.html'), 'utf8');
-const images = Array.from(html.matchAll(/<img\b[^>]*\bsrc="(assets\/[^"]+)"/g), ([, path]) => path);
-
+const pages = (await readdir(root)).filter((name) => name.endsWith('.html'));
 await rm(output, { recursive: true, force: true });
-for (const path of ['index.html', 'site.css', 'contact.js', 'favicon.ico', ...new Set(images)]) {
-  const target = resolve(output, path);
-  await mkdir(dirname(target), { recursive: true });
-  await copyFile(resolve(root, path), target);
+await mkdir(output, { recursive: true });
+for (const name of [...pages, 'site.css', 'contact.js', 'site.js', 'favicon.ico']) {
+  await copyFile(resolve(root, name), resolve(output, name));
 }
-console.log('Built dist/ with ' + images.length + ' images.');
+const assets = new Set();
+for (const page of pages) {
+  const html = await readFile(resolve(root, page), 'utf8');
+  for (const [, asset] of html.matchAll(/(?:src|poster)="(assets\/[^"]+)"/g)) assets.add(asset);
+}
+for (const asset of assets) {
+  const target = resolve(output, asset);
+  await mkdir(dirname(target), { recursive: true });
+  await copyFile(resolve(root, asset), target);
+}
+console.log('Built dist/ with ' + pages.length + ' pages.');

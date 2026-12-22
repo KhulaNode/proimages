@@ -8,3 +8,5 @@
 !scripts/build.mjs
 !assets/
 !assets/**
+!*.html
+!site.js
