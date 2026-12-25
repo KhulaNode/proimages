@@ -81,3 +81,23 @@ if (viewer) {
     opener?.focus();
   });
 }
+
+
+// Keep the footer copyright current and reveal the gallery shortcut only after scrolling.
+for (const year of document.querySelectorAll('[data-copyright-year]')) {
+  year.textContent = new Date().getFullYear();
+}
+const backToTop = document.querySelector('.back-to-top');
+if (backToTop) {
+  const refreshBackToTop = () => {
+    backToTop.hidden = window.scrollY < 500;
+  };
+  window.addEventListener('scroll', refreshBackToTop, { passive: true });
+  window.addEventListener('pageshow', refreshBackToTop);
+  refreshBackToTop();
+  backToTop.addEventListener('click', (event) => {
+    event.preventDefault();
+    document.getElementById('top').focus({ preventScroll: true });
+    window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  });
+}
