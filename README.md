@@ -10,7 +10,7 @@ From the repository root, run:
 docker compose up -d --build --wait
 ```
 
-The site listens at http://127.0.0.1:8080 by default. On a server, point your HTTPS reverse proxy to that address. Set `PROIMAGES_PORT` to use a different host port or set `PROIMAGES_BIND_ADDRESS` to listen on a different host interface. Compose accepts these settings from the shell or a local `.env` file.
+Compose assigns a host port. Run `docker compose port web 80` to find it. Route HTTPS traffic to the web service on container port 80.
 
 ```sh
 docker compose ps
@@ -22,3 +22,7 @@ Run the same `up` command after pulling an update to rebuild and replace the con
 ## Build without Docker
 
 Run `node scripts/build.mjs` to generate the static site in `dist/`.
+
+## Gallery
+
+Gallery photos are listed in gallery.html and served from assets/gallery/. For a verified public Instagram Reel, pair its cover with a gallery button using the video-tile class and data-instagram-reel set to the shortcode from the Reel URL. Update the accessible label and figure type. Test playback before publishing. The Instagram iframe loads only when selected and closes with the viewer.

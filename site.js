@@ -29,15 +29,32 @@ if (viewer) {
   const content = viewer.querySelector('.viewer-content');
   const close = viewer.querySelector('.viewer-close');
   let opener;
-  for (const button of document.querySelectorAll('.gallery-item')) {
-    button.addEventListener('click', () => {
-      opener = button;
+  document.addEventListener('click', (event) => {
+    const button = event.target.closest('.gallery-item');
+    if (!button) return;
+    opener = button;
+    const reel = button.dataset.instagramReel;
+    if (reel && /^[A-Za-z0-9_-]+$/.test(reel)) {
+      const link = document.createElement('a');
+      link.href = 'https://www.instagram.com/reel/' + reel + '/';
+      link.textContent = 'View on Instagram';
+      const player = document.createElement('iframe');
+      player.src = link.href + 'embed/';
+      player.title = button.getAttribute('aria-label');
+      player.allow = 'autoplay; fullscreen';
+      content.replaceChildren(player, link);
+    } else {
       const media = button.querySelector('img, video, .gallery-placeholder').cloneNode(true);
-      if (media.tagName === 'VIDEO') media.controls = true;
+      if (media.tagName === 'VIDEO') {
+        media.controls = true;
+        media.muted = false;
+        media.removeAttribute('muted');
+      }
       content.replaceChildren(media);
-      viewer.showModal();
-    });
-  }
+    }
+    viewer.showModal();
+    content.querySelector("video")?.play().catch(() => {});
+  });
   close.addEventListener('click', () => viewer.close());
   viewer.addEventListener('click', (event) => {
     if (event.target === viewer) {
@@ -47,6 +64,7 @@ if (viewer) {
     }
   });
   viewer.addEventListener('close', () => {
+    content.querySelector('video')?.pause();
     content.replaceChildren();
     opener?.focus();
   });
