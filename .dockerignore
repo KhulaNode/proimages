@@ -11,3 +11,4 @@
 !*.html
 !site.js
 !studio-thumbnails.js
+!nginx.conf
