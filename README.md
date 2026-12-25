@@ -33,3 +33,7 @@ Gallery photos are listed in gallery.html and served from assets/gallery/. For a
 The shared footer links to the visitor sitemap and privacy notice. Nginx serves the custom 404 page with a 404 response for unknown paths. Social preview metadata uses the incoming public host and forwarded scheme in Docker, so it also works on preview domains. For a standalone static build with absolute sharing URLs, set `SITE_URL` to the public origin (e.g. `SITE_URL=https://your-domain.example node scripts/build.mjs`). Docker also accepts it as a build argument. Keep the reverse proxy's forwarded scheme and Host headers intact.
 
 The existing `noindex, nofollow` setting remains in place for preview. Enable indexing and add the XML sitemap after the final public domain is confirmed.
+
+## Public routes
+
+The Docker/Nginx deployment serves `/home` and extensionless routes such as `/gallery` and `/bookings-contact`. The root path and old `.html` URLs permanently redirect to their clean routes (including query strings); all navigation uses the new paths. Source HTML filenames are unchanged. If deploying the static `dist/` output without Docker, configure equivalent route rewrites and redirects at the hosting layer.

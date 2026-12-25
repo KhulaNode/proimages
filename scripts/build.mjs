@@ -20,7 +20,9 @@ for (const page of pages) {
   const html = await readFile(resolve(root, page), 'utf8');
   for (const [, asset] of html.matchAll(/content="\/(assets\/[^"]+)"/g)) assets.add(asset);
   if (siteUrl) {
-    const rewritten = html.replace(/(property="og:url" content="|content=")(\/(?:assets\/[^"]+|[^"]*\.html|))"/g, (match, prefix, path) => `${prefix}${siteUrl.origin}${path}"`);
+    const rewritten = html
+      .replace(/(property="og:url" content=")(\/[^"]*)"/g, (match, prefix, path) => `${prefix}${siteUrl.origin}${path}"`)
+      .replace(/(content=")(\/assets\/[^"]+)"/g, (match, prefix, path) => `${prefix}${siteUrl.origin}${path}"`);
     await writeFile(resolve(output, page), rewritten);
   }
   for (const [, asset] of html.matchAll(/(?:src|poster)="(assets\/[^"]+)"/g)) assets.add(asset);
