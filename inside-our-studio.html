@@ -10,6 +10,15 @@
 <link rel="stylesheet" href="site.css">
 <script src="contact.js" defer></script>
 <script src="site.js" defer></script>
+<style>
+.studio-videos .video-tile { border-radius: .4rem; overflow: hidden; background: #161616; isolation: isolate; }
+.studio-videos .video-tile video { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .25s ease; }
+.studio-videos .video-tile::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(0deg, rgb(0 0 0 / .24), transparent 40%); pointer-events: none; }
+.studio-videos .video-tile::after { z-index: 2; border: 1px solid rgb(255 255 255 / .7); backdrop-filter: blur(4px); }
+@media (hover: hover) { .studio-videos .video-tile:hover video { transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .studio-videos .video-tile video { transition: none; } }
+</style>
+<script defer src="studio-thumbnails.js"></script>
 </head>
 <body class="gallery-page">
 <header class="site-header">
@@ -17,10 +26,7 @@
 <nav aria-label="Main navigation"><a href="index.html" class="" >Home</a><a href="gallery.html" class="">Gallery</a><a href="promotions.html" class="" >Promotions</a><a href="branding-printing.html" class="" >Branding &amp; Printing</a><a href="our-studio.html" class="" aria-current=page>Our Studio</a><a href="bookings-contact.html" class="nav-book" >Book us</a></nav>
 <label class="theme-switch"><input type="checkbox" role="switch" aria-label="Dark mode"><span class="theme-options" aria-hidden="true"><span>Light</span><span>Dark</span></span></label>
 </header>
-<main><section class="page-intro"><p class="place">Pro Images Creative House</p><a class="back-link" href="our-studio.html">Back to Our Studio</a><h1>Inside Our Studio</h1><p class="intro">A look around the Pro Images studio, in photographs and videos.</p></section><section class="section gallery-section"><div class="gallery studio-photos">
-  <figure data-kind="photo"><button class="gallery-item" type="button" aria-label="Enlarge portrait studio lighting setup"><img src="assets/inside-our-studio/portrait-studio-lighting-setup.jpg" alt="Portrait studio lighting setup"></button></figure>
-  <figure data-kind="photo"><button class="gallery-item" type="button" aria-label="Enlarge cinema camera rig"><img src="assets/inside-our-studio/cinema-camera-video-production-rig.jpg" alt="Cinema camera rig"></button></figure>
-  <figure data-kind="photo"><button class="gallery-item" type="button" aria-label="Enlarge photo editing workstation"><img src="assets/inside-our-studio/photography-postproduction-workstation.jpg" alt="Photo editing workstation"></button></figure>
+<main><section class="page-intro"><p class="place">Pro Images Creative House</p><a class="back-link" href="our-studio.html">Back to Our Studio</a><h1>Inside Our Studio</h1><p class="intro">A look around the Pro Images studio, through a collection of studio videos.</p></section><section class="section gallery-section"><div class="gallery studio-photos studio-videos">
   <figure data-kind="video"><button class="gallery-item video-tile" type="button" aria-label="Play studio video 1"><video src="assets/inside-our-studio/ProImages_CtSD2tErIs6_silent.mp4" preload="metadata" playsinline muted></video></button></figure>
   <figure data-kind="video"><button class="gallery-item video-tile" type="button" aria-label="Play studio video 2"><video src="assets/inside-our-studio/ProImages_DQ0_LI_iBkj_silent.mp4" preload="metadata" playsinline muted></video></button></figure>
   <figure data-kind="video"><button class="gallery-item video-tile" type="button" aria-label="Play studio video 3"><video src="assets/inside-our-studio/ProImages_DX7EILtlWAL_silent.mp4" preload="metadata" playsinline muted></video></button></figure>
