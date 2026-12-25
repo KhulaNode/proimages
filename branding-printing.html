@@ -11,24 +11,26 @@
 <script src="contact.js" defer></script>
 <script src="site.js" defer></script>
 <style>
-.branding-media .gallery-item { aspect-ratio: 4 / 3; overflow: hidden; border-radius: .3rem; background: var(--card); }
+.gallery-page.branding-page .branding-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.15rem, 3vw, 2.65rem); }
+@media (max-width: 760px) { .gallery-page.branding-page .branding-media { grid-template-columns: minmax(0, 1fr); } }
+.gallery-page.branding-page .branding-media .gallery-item { aspect-ratio: 4 / 3; overflow: hidden; border-radius: .3rem; background: var(--card); }
 .branding-media .gallery-item :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; }
 </style>
 <script src="studio-thumbnails.js" defer></script>
 </head>
-<body>
+<body class="gallery-page branding-page">
 <header class="site-header">
 <a class="brand" href="index.html"><b><em>PRO</em>IMAGES</b><small>CREATIVE HOUSE</small></a>
 <nav aria-label="Main navigation"><a href="index.html" class="" >Home</a><a href="gallery.html" class="" >Gallery</a><a href="promotions.html" class="" >Promotions</a><a href="branding-printing.html" class="" aria-current=page>Branding &amp; Printing</a><a href="our-studio.html" class="" >Our Studio</a><a href="bookings-contact.html" class="nav-book" >Book us</a></nav>
 <label class="theme-switch"><input type="checkbox" role="switch" aria-label="Dark mode"><span class="theme-options" aria-hidden="true"><span>Light</span><span>Dark</span></span></label>
 </header>
 <main><section class="page-intro"><p class="place">Pro Images Creative House</p><h1>Branding &amp; Printing</h1><p class="intro">From a business identity to the materials that carry it.</p></section><section class="section"><div class="section-heading"><div><h2>Design. Make. Show.</h2></div></div><div class="gallery branding-media">
-<figure data-kind="photo"><button class="gallery-item" type="button" aria-label="Enlarge Graphic design"><img src="assets/branding-and-printing/proimages-graphic-design.jpeg" alt="Graphic design"></button><figcaption>Graphic design</figcaption></figure>
-<figure data-kind="photo"><button class="gallery-item" type="button" aria-label="Enlarge Company branding"><img src="assets/branding-and-printing/proimages-company-branding.jpg" alt="Company branding"></button><figcaption>Company branding</figcaption></figure>
 <figure data-kind="video"><button class="gallery-item video-tile" type="button" aria-label="Play Vehicle branding"><video src="assets/branding-and-printing/proimages-vehicle-branding.mp4" preload="metadata" playsinline muted></video></button><figcaption>Vehicle branding</figcaption></figure>
 <figure data-kind="video"><button class="gallery-item video-tile" type="button" aria-label="Play Labels &amp; stickers"><video src="assets/branding-and-printing/proimages-labels-and-stickers.mp4" preload="metadata" playsinline muted></video></button><figcaption>Labels &amp; stickers</figcaption></figure>
+<figure data-kind="photo"><button class="gallery-item" type="button" aria-label="Enlarge Graphic design"><img src="assets/branding-and-printing/proimages-graphic-design.jpeg" alt="Graphic design"></button><figcaption>Graphic design</figcaption></figure>
 <figure data-kind="video"><button class="gallery-item video-tile" type="button" aria-label="Play Banners &amp; posters"><video src="assets/branding-and-printing/proimages-banner.mp4" preload="metadata" playsinline muted data-thumbnail-time="25.5"></video></button><figcaption>Banners &amp; posters</figcaption></figure>
 <figure data-kind="video"><button class="gallery-item video-tile" type="button" aria-label="Play Canvas &amp; print"><video src="assets/branding-and-printing/proimages-canvas-and-print.mp4" preload="metadata" playsinline muted></video></button><figcaption>Canvas &amp; print</figcaption></figure>
+<figure data-kind="photo"><button class="gallery-item" type="button" aria-label="Enlarge Company branding"><img src="assets/branding-and-printing/proimages-company-branding.jpg" alt="Company branding"></button><figcaption>Company branding</figcaption></figure>
 </div></section><section class="section"><div class="section-heading"><div><h2>Have a project in mind?</h2><p>Tell us what you need, including dimensions and quantities where available.</p></div></div><a class="button" href="bookings-contact.html#book">Request a branding or print quote</a></section></main>
 <dialog class="media-viewer" aria-label="Expanded branding media">
 <button class="viewer-close" type="button" aria-label="Close expanded view">Close</button>
