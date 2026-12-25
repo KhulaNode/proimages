@@ -1,5 +1,5 @@
 // Choose a representative frame instead of displaying the opening frame.
-for (const video of document.querySelectorAll('.studio-videos video')) {
+for (const video of document.querySelectorAll('.studio-videos video, .branding-media video')) {
   const capture = () => {
     if (!video.videoWidth || !video.videoHeight) return;
     const canvas = document.createElement('canvas');
@@ -18,7 +18,8 @@ for (const video of document.querySelectorAll('.studio-videos video')) {
   const seek = () => {
     if (!Number.isFinite(video.duration) || video.duration <= 0) return;
     video.addEventListener('seeked', capture, { once: true });
-    video.currentTime = Math.min(video.duration * .25, 4);
+    const requested = Number(video.dataset.thumbnailTime);
+    video.currentTime = Math.min(Math.max(0, video.duration - .05), Number.isFinite(requested) ? requested : Math.min(video.duration * .25, 4));
   };
   if (video.readyState >= 1) seek();
   else video.addEventListener('loadedmetadata', seek, { once: true });
