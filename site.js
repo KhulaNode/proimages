@@ -1,17 +1,29 @@
-const theme = document.querySelector('.theme-switch input');
-try {
-  const saved = localStorage.getItem('proimages-color-preference');
-  if (saved === 'light' || saved === 'dark') theme.checked = saved === 'dark';
-} catch {
-  // The switch also works when browser storage is unavailable.
+const menuToggle = document.querySelector('.menu-toggle');
+const header = document.querySelector('.site-header');
+const mobileMenu = window.matchMedia('(max-width: 960px)');
+
+function setMenuOpen(open) {
+  menuToggle.setAttribute('aria-expanded', String(open));
 }
-theme.addEventListener('change', () => {
-  try {
-    localStorage.setItem('proimages-color-preference', theme.checked ? 'dark' : 'light');
-  } catch {
-    // Keep the selected theme for the current page.
+
+menuToggle.hidden = false;
+menuToggle.addEventListener('click', () => {
+  setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+});
+document.addEventListener('click', (event) => {
+  if (!header.contains(event.target) || event.target.closest('a')) setMenuOpen(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && menuToggle.getAttribute('aria-expanded') === 'true') {
+    setMenuOpen(false);
+    menuToggle.focus();
   }
 });
+header.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenuOpen(false);
+});
+mobileMenu.addEventListener('change', () => setMenuOpen(false));
+window.addEventListener('pageshow', () => setMenuOpen(false));
 
 for (const button of document.querySelectorAll('[data-filter]')) {
   button.addEventListener('click', () => {

@@ -16,3 +16,9 @@ Supplied ProImages Creative House campaign and website visuals. These are market
 | `proimages-branding-and-printing-services.jpg` | Branding, design and printing services |
 
 Logo-only files remain in `../logos/`.
+
+## Pro Images image generation rule
+
+AI-generated images must contain no human beings, including faces, hands, silhouettes or people depicted on screens. Use equipment, workspaces, lighting and other objects for generated imagery. Photography of people must come from supplied real photographs.
+
+The current homepage uses `ai-generated/studio-workspace-hero.webp`, recreated from the supplied studio workspace reference.
