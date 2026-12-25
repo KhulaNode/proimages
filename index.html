@@ -10,14 +10,48 @@
 <link rel="stylesheet" href="site.css">
 <script src="contact.js" defer></script>
 <script src="site.js" defer></script>
+<style>
+.home-page .hero { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.home-page .hero-copy { display: block; order: -1; }
+.home-page .hero h1 { margin-block: .85rem 1.25rem; font-size: clamp(3rem, 6vw, 6rem); }
+.home-page .hero .studio { width: 100%; margin: 0; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .4rem; }
+.home-page .home-promos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.75rem, 2vw, 1.5rem); align-items: start; }
+.home-page .home-promos img { width: 100%; height: auto; border-radius: .3rem; }
+.home-page .home-promos h3 { font-size: 1.1rem; margin-top: .7rem; }
+.home-page .home-work .gallery-item { aspect-ratio: 4 / 3; overflow: hidden; border-radius: .3rem; }
+.home-page .home-work :is(img,video) { width: 100%; height: 100%; object-fit: cover; display: block; }
+.home-page .home-feature { max-width: none; }
+.home-page .home-feature img, .home-page .studio-story img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: .3rem; }
+.home-page .studio-story { align-items: center; }
+@media(max-width:760px) { .home-page .hero { grid-template-columns: 1fr; gap: 1.5rem; } .home-page .home-promos { grid-template-columns: 1fr; } .home-page .hero .studio { aspect-ratio: 16 / 10; } }
+</style>
+<script src="studio-thumbnails.js" defer></script>
 </head>
-<body>
+<body class="home-page gallery-page">
 <header class="site-header">
 <a class="brand" href="index.html"><b><em>PRO</em>IMAGES</b><small>CREATIVE HOUSE</small></a>
 <nav aria-label="Main navigation"><a href="index.html" class="" aria-current=page>Home</a><a href="gallery.html" class="" >Gallery</a><a href="promotions.html" class="" >Promotions</a><a href="branding-printing.html" class="" >Branding &amp; Printing</a><a href="our-studio.html" class="" >Our Studio</a><a href="bookings-contact.html" class="nav-book" >Book us</a></nav>
 <label class="theme-switch"><input type="checkbox" role="switch" aria-label="Dark mode"><span class="theme-options" aria-hidden="true"><span>Light</span><span>Dark</span></span></label>
 </header>
-<main><section class="hero"><img class="studio" src="assets/branding/website-highlights/ai-generated/proimages-creative-studio-hero.jpg" width="1280" height="720" fetchpriority="high" alt="Pro Images Creative House studio with a camera and multicolor swatch sheet"><div class="hero-copy"><p class="place">Polokwane, South Africa</p><h1>From portrait<br>to <em>print.</em></h1><p class="intro">Photography, video, company branding and printing from Pro Images Creative House.</p><div class="actions"><a class="button" href="bookings-contact.html#book">Book us</a><a class="button secondary" href="gallery.html">Explore the gallery</a></div></div></section><section class="section"><div class="section-heading"><div><h2>Selected work</h2></div><a class=more href=gallery.html>See more work</a></div><div class="preview-grid"><figure data-kind="photo"><div class="media-placeholder photo" role="img" aria-label="Portrait photography placeholder. A finished portrait selected by Pro Images."><span class="placeholder-type">Photo placeholder</span><strong>Portrait photography</strong><span>A finished portrait selected by Pro Images.</span></div><figcaption>Portrait photography</figcaption></figure><figure data-kind="video"><div class="media-placeholder video" role="img" aria-label="Video highlights placeholder. A short reel or advert, with its original cover image."><span class="placeholder-type">Video placeholder</span><strong>Video highlights</strong><span>A short reel or advert, with its original cover image.</span></div><figcaption>Video highlights</figcaption></figure></div></section><section class="section"><div class="section-heading"><div><h2>Promotions</h2></div><a class=more href=promotions.html>See all promotions</a></div><div class="preview-grid"><article class="promotion"><div class="media-placeholder artwork" role="img" aria-label="Seasonal photography package placeholder. Christmas or the latest seasonal package artwork."><span class="placeholder-type">Artwork placeholder</span><strong>Seasonal photography package</strong><span>Christmas or the latest seasonal package artwork.</span></div><div class="promotion-copy"><h3>Seasonal photography package</h3><p>Offer details, price and valid dates to be supplied by Pro Images.</p></div></article><article class="promotion"><div class="media-placeholder artwork" role="img" aria-label="Branding offer placeholder. A recent business labels or branding promotion."><span class="placeholder-type">Artwork placeholder</span><strong>Branding offer</strong><span>A recent business labels or branding promotion.</span></div><div class="promotion-copy"><h3>Branding offer</h3><p>Offer details, price and valid dates to be supplied by Pro Images.</p></div></article></div></section><section class="section"><div class="section-heading"><div><h2>Branding &amp; Printing</h2><p>Graphic design, company branding, vehicle graphics, labels, banners and canvas prints.</p></div><a class=more href=branding-printing.html>Explore branding & printing</a></div><div class="home-feature"><div class="media-placeholder photo" role="img" aria-label="Branding in the real world placeholder. A finished vehicle, label or print project."><span class="placeholder-type">Photo placeholder</span><strong>Branding in the real world</strong><span>A finished vehicle, label or print project.</span></div></div></section><section class="section"><div class="section-heading"><div><h2>Meet Pro Images</h2><p>Explore the studio, the process and the story of Pro Images.</p></div><a class=more href=our-studio.html>Visit our studio</a></div></section></main>
+<main>
+<section class="hero">
+  <div class="hero-copy"><p class="place">Polokwane, South Africa</p><h1>From portrait<br>to <em>print.</em></h1><p class="intro">Photography, video, company branding and printing from Pro Images Creative House.</p><div class="actions"><a class="button" href="bookings-contact.html#book">Book us</a><a class="button secondary" href="gallery.html">Explore the gallery</a></div></div>
+  <img class="studio" src="assets/branding/website-highlights/ai-generated/proimages-creative-studio-hero.jpg" width="1280" height="720" fetchpriority="high" alt="Creative studio illustration with photography and print equipment">
+</section>
+<section class="section"><div class="section-heading"><div><h2>Promotions</h2></div><a class="more" href="promotions.html">See all promotions</a></div>
+<div class="preview-grid home-promos">
+<article class="promotion"><button class="gallery-item" type="button" aria-label="Enlarge Christmas promotion"><img src="assets/promotions/ProImages_Christmas_Promo.webp" alt="Christmas photoshoot packages"></button><h3>Christmas photography</h3></article>
+<article class="promotion"><button class="gallery-item" type="button" aria-label="Enlarge graduation promotion"><img src="assets/promotions/ProImages_Graduation_Promo.webp" alt="Graduation photoshoot packages"></button><h3>Graduation photography</h3></article>
+<article class="promotion"><button class="gallery-item" type="button" aria-label="Enlarge branding promotion"><img src="assets/promotions/ProImages_Promo_Branding_promo.webp" alt="Branding and printing promotion"></button><h3>Branding &amp; printing</h3></article>
+</div></section>
+<section class="section"><div class="section-heading"><div><h2>Selected work</h2></div><a class="more" href="gallery.html">See more work</a></div><div class="preview-grid home-work">
+<figure><button class="gallery-item" type="button" aria-label="Enlarge portrait photography"><img src="assets/gallery/10.webp" alt="Red dress and roses" loading="lazy"></button><figcaption>Portrait photography</figcaption></figure>
+<figure><button class="gallery-item video-tile" type="button" aria-label="Play video highlights"><video src="assets/gallery/11_DPvwH9vCAyn_01.mp4" preload="metadata" playsinline muted></video></button><figcaption>Video highlights</figcaption></figure>
+</div></section>
+<section class="section"><div class="section-heading"><div><h2>Branding &amp; Printing</h2><p>Graphic design, company branding, vehicle graphics, labels, banners and canvas prints.</p></div><a class="more" href="branding-printing.html">Explore branding &amp; printing</a></div><div class="home-feature preview-grid"><a href="branding-printing.html"><img src="assets/branding-and-printing/proimages-company-branding.jpg" alt="Company branding" loading="lazy"></a><a href="branding-printing.html"><img src="assets/branding-and-printing/proimages-graphic-design.jpeg" alt="Graphic design" loading="lazy"></a></div></section>
+<section class="section"><div class="section-heading"><div><h2>Meet Pro Images</h2><p>Explore the studio, the process and the story of Pro Images.</p></div><a class="more" href="our-studio.html">Visit our studio</a></div><div class="studio-story"><a href="our-studio.html"><img src="assets/inside-our-studio/portrait-studio-lighting-setup.jpg" alt="Portrait studio lighting setup" loading="lazy"></a><div><h3>Behind the lens. Beyond the print.</h3><p>Photography, design and production under one roof in Polokwane.</p><div class="actions"><a class="button secondary" href="our-studio.html">Discover our studio</a></div></div></div></section>
+</main>
+<dialog class="media-viewer" aria-label="Expanded media"><button class="viewer-close" type="button" aria-label="Close expanded view">Close</button><div class="viewer-content"></div></dialog>
 <footer class="site-footer"><a class="brand" href="index.html"><b><em>PRO</em>IMAGES</b><small>CREATIVE HOUSE</small></a><p>67 Market Street, Polokwane, 0742</p><a href="bookings-contact.html">Bookings &amp; Contact</a></footer>
 </body>
 </html>
